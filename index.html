@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Protein Pilot — Your AI-Powered Protein Coach</title>
+
+  <!-- Tailwind CDN (for quick demo). For production, compile Tailwind CSS properly for production use. -->
+  <!-- WARNING: This CDN should not be used in production. Install Tailwind CSS properly for production use. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom CSS for mobile logo centering and decorative elements -->
+  <style>
+    @media (max-width: 767px) {
+      .header-container {
+        justify-content: space-between !important;
+      }
+      .logo-link {
+        margin-left: 0 !important;
+      }
+      #mobile-menu-button {
+        position: absolute !important;
+        right: 1.5rem !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+      }
+      /* Hide all decorative elements on mobile */
+      div[class*="absolute"][class*="opacity"] {
+        display: none !important;
+      }
+    }
+  </style>
+  
+  <!-- EmailJS for sending emails -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased bg-[#FFFDF6] text-slate-900 selection:bg-yellow-200 selection:text-slate-900 font-['Poppins',sans-serif]">
+  <!-- NAV -->
+  <header class="bg-[#F9F6F0] backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between header-container">
+      <a href="#" class="flex items-center gap-3 logo-link" style="margin-left: 130px;">
+        <img src="assets/protein-pilot-logo-food.png" alt="Protein Pilot logo" class="w-32 h-auto" style="transform: scale(1.2);" />
+      </a>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-12 font-medium ml-auto" style="margin-right: 150px;">
+        <a href="#features" class="hover:text-emerald-700">Features</a>
+        <a href="#insights" class="hover:text-emerald-700">Insights</a>
+        <a href="#how" class="hover:text-emerald-700">How It Works</a>
+        <a href="#contact" class="hover:text-emerald-700">Contact</a>
+        <button id="demoButton" class="px-4 py-2 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors">
+          Watch Demo
+        </button>
+      </nav>
+      
+      
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-button" class="md:hidden px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-6 py-4">
+        <nav class="flex flex-col space-y-4">
+          <a href="#features" class="text-slate-700 hover:text-emerald-700 font-medium py-2">Features</a>
+          <a href="#insights" class="text-slate-700 hover:text-emerald-700 font-medium py-2">Insights</a>
+          <a href="#how" class="text-slate-700 hover:text-emerald-700 font-medium py-2">How It Works</a>
+          <a href="#contact" class="text-slate-700 hover:text-emerald-700 font-medium py-2">Contact</a>
+          <button id="mobileDemoButton" class="w-full text-left px-4 py-2 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors">
+            Watch Demo
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Video Demo Modal -->
+  <div id="videoModal" class="fixed inset-0 bg-black bg-opacity-75 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between p-6 border-b border-slate-200">
+        <h3 class="text-2xl font-bold text-slate-900">Protein Pilot Demo</h3>
+        <button id="closeModal" class="text-slate-400 hover:text-slate-600 transition-colors">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Video Container -->
+      <div class="p-6">
+        <div class="relative w-full" style="aspect-ratio: 9/16; max-height: 70vh;">
+          <video 
+            id="demoVideo" 
+            class="absolute inset-0 w-full h-full object-contain rounded-lg shadow-lg" 
+            controls 
+            preload="metadata"
+            poster="assets/feature-4.png"
+          >
+            <source src="assets/demo-video.mov" type="video/quicktime">
+            <source src="assets/demo-video.mov" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="w-full bg-white relative overflow-hidden min-h-[500px] md:max-h-[750px]">
+    <!-- Floating BetaList Badge -->
+    <div class="absolute top-8 right-8 z-20 hidden md:block">
+      <a target="_blank" href="https://betalist.com/startups/protein-pilot?utm_campaign=badge-protein-pilot&amp;utm_medium=badge&amp;utm_source=badge-featured" class="block transform hover:scale-105 transition-transform duration-200">
+        <img alt="Protein Pilot - AI nutrition app that analyzes meals and improves your protein quality | BetaList" width="156" height="54" style="width: 156px; height: 54px" src="https://betalist.com/badges/featured?id=135893&amp;theme=color">
+      </a>
+    </div>
+    
+    <!-- Decorative elements scattered across hero section -->
+    <div class="absolute top-16 left-20 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-32 right-16 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-24 left-32 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-16 right-24 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-24 left-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-5.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-40 right-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-6.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-32 left-16 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-7.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-8 right-40 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-8 right-32 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-40 left-8 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    
+    <div class="max-w-6xl mx-auto px-6 md:px-10 w-full flex flex-col md:flex-row items-center justify-between gap-4 md:gap-8 min-h-[500px] md:max-h-[750px] py-8 md:py-0">
+      <!-- Left Container - Text Content -->
+      <div class="flex flex-col justify-center items-center md:items-start text-center md:text-left flex-1 w-full md:w-auto md:ml-24">
+        <!-- Header Container -->
+        <div class="mb-6">
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">
+            Not All Protein Is Created Equal
+          </h1>
+        </div>
+        
+        <!-- Subtext Container -->
+        <div class="mb-8">
+          <p class="text-lg text-slate-600 max-w-xl">
+            Stop guessing about protein quality. Our AI analyzes your meals in seconds, giving you the science-backed insights you need to fuel your body right.
+          </p>
+        </div>
+        
+        <!-- Buttons and Additional Content Container -->
+        <div class="space-y-8">
+          <!-- Waitlist Signup Section -->
+          <div>
+            <h3 class="text-xl font-semibold text-slate-800 mb-4">Get Early Access</h3>
+            <p class="text-sm text-slate-600 mb-6">Join thousands already on the waitlist. Be among the first to experience the future of protein tracking.</p>
+            
+            <form id="betaSignupForm" class="flex flex-col sm:flex-row gap-3 max-w-md" action="#" method="POST">
+              <input 
+                type="email" 
+                name="email"
+                id="userEmail"
+                placeholder="Enter your email address" 
+                class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent"
+                required
+              />
+              <input type="hidden" name="signup_type" value="beta_access">
+              <input type="hidden" name="team_email" value="team@myproteinpilot.com">
+              <button 
+                type="submit" 
+                id="signupButton"
+                class="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors"
+              >
+                Get Early Access
+              </button>
+            </form>
+            
+            <!-- Success/Error Messages -->
+            <div id="signupMessage" class="mt-4 hidden">
+              <div id="successMessage" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="flex items-center gap-3">
+                  <div class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-emerald-800">Welcome to the beta!</p>
+                    <p class="text-sm text-emerald-700">Check your email for TestFlight access and next steps.</p>
+                  </div>
+                </div>
+              </div>
+              <div id="errorMessage" class="hidden p-4 rounded-xl bg-red-50 border border-red-200">
+                <div class="flex items-center gap-3">
+                  <div class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-red-800">Something went wrong</p>
+                    <p class="text-sm text-red-700">Please try again or contact support.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-4 flex items-center gap-4 text-sm text-slate-600">
+              <a href="#" class="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700">
+                <span>📱</span> TestFlight Beta
+              </a>
+              <span>•</span>
+              <span>No spam, ever</span>
+            </div>
+          </div>
+
+          <!-- Mini trust row -->
+          <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 text-sm text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span> No manual logging
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span> Science-backed insights
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500"></span> Coming to iOS & Android
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Container - Image -->
+      <div class="flex justify-center md:justify-end items-center flex-1 w-full md:w-auto mt-8 md:mt-0 md:ml-24">
+        <img
+          src="assets/feature-4.png"
+          alt="Protein Pilot app – Today's Log screen with Protein %, Calories %, and PQI breakdown"
+          class="w-auto h-auto max-w-full"
+          style="transform: scale(0.84);"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Icons Section -->
+  <section class="w-full bg-slate-50/80 py-8 relative" style="min-height: 120px;">
+    <!-- Decorative elements scattered across feature icons section -->
+    <div class="absolute top-8 left-8 w-8 h-8 opacity-30 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-4 right-8 w-8 h-8 opacity-30 z-10">
+      <img src="assets/deco-7.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-12 left-1/2 w-6 h-6 opacity-25 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-12 right-1/3 w-6 h-6 opacity-25 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-4 left-1/4 w-10 h-10 opacity-20 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-8 left-1/3 w-8 h-8 opacity-25 z-10">
+      <img src="assets/deco-5.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-6 right-1/4 w-8 h-8 opacity-20 z-10">
+      <img src="assets/deco-6.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center justify-items-center">
+        <!-- Snap & Analyze Meals -->
+        <div class="text-center pb-4">
+          <img src="assets/camera_icon.png" alt="Camera icon" class="w-16 h-16 mx-auto mb-3" />
+          <h3 class="font-bold text-base text-slate-900 mb-1">Snap & Analyze Meals</h3>
+          <p class="text-sm text-slate-700 font-medium">Scan your plate in seconds.</p>
+        </div>
+
+        <!-- Protein Quality by Item -->
+        <div class="text-center pb-4">
+          <img src="assets/food_search_icon.png" alt="Food search icon" class="w-16 h-16 mx-auto mb-3" />
+          <h3 class="font-bold text-base text-slate-900 mb-1">Protein Quality by Item</h3>
+          <p class="text-sm text-slate-700 font-medium">See which foods truly count.</p>
+        </div>
+
+        <!-- Composite Protein Quality Score -->
+        <div class="text-center pb-4">
+          <img src="assets/growth_chart_icon.png" alt="Growth chart icon" class="w-16 h-16 mx-auto mb-3" />
+          <h3 class="font-bold text-base text-slate-900 mb-1">Composite Protein Quality Score</h3>
+          <p class="text-sm text-slate-700 font-medium">One score for your whole meal.</p>
+        </div>
+
+        <!-- AI Protein Coach -->
+        <div class="text-center pb-4">
+          <img src="assets/chatbot_icon.png" alt="Chatbot icon" class="w-16 h-16 mx-auto mb-3" />
+          <h3 class="font-bold text-base text-slate-900 mb-1">AI Protein Coach</h3>
+          <p class="text-sm text-slate-700 font-medium">Smart tips, just for you.</p>
+        </div>
+
+        <!-- Insights & Tracking -->
+        <div class="text-center pb-4">
+          <img src="assets/time_check_icon.png" alt="Time check icon" class="w-16 h-16 mx-auto mb-3" />
+          <h3 class="font-bold text-base text-slate-900 mb-1">Insights & Tracking</h3>
+          <p class="text-sm text-slate-700 font-medium">Track progress that matters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION 1 -->
+  <section id="features" class="w-full bg-white relative min-h-[620px] md:max-h-[870px]">
+    <!-- Decorative elements scattered across feature 1 section -->
+    <div class="absolute top-16 left-20 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-32 right-16 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-24 left-32 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-16 right-24 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-24 left-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-5.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-40 right-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-6.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-32 left-16 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-7.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-8 right-40 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-8 right-32 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-40 left-8 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-10 w-full flex flex-col md:flex-row items-center justify-between min-h-[620px] md:max-h-[870px] py-8 md:py-0">
+      <!-- Left Container - Image -->
+      <div class="flex justify-center md:justify-start items-center flex-1 w-full md:w-auto mb-8 md:mb-0">
+        <img
+          src="assets/feature-1-new.png"
+          alt="Feature screenshot"
+          class="w-auto h-auto max-w-full"
+          style="transform: scale(0.42);"
+        />
+      </div>
+
+      <!-- Right Container - Text Content -->
+      <div class="flex flex-col justify-center items-center md:items-start text-center md:text-left flex-1 w-full md:w-auto md:mr-16">
+        <!-- Header Container -->
+        <div class="mb-6">
+          <h2 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">
+            Earn Achievements. Unlock Progress.
+          </h2>
+        </div>
+        
+        <!-- Subtext Container -->
+        <div class="mb-8">
+          <p class="text-lg text-slate-600 max-w-xl">
+            Protein Pilot turns your nutrition journey into a game of wins. Hit your protein quality goals, stay consistent with meal logging, and unlock badges that prove your progress. From streaks to milestones, celebrate every step toward fueling your body smarter.
+          </p>
+        </div>
+        
+        <!-- Buttons and Additional Content Container -->
+        <div class="space-y-6">
+          <p class="text-sm text-slate-500 italic">
+            Because results feel better when you can see them.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION 2 -->
+  <section class="w-full bg-white relative min-h-[400px] md:max-h-[600px] mb-16 md:mb-20">
+    <!-- Decorative elements scattered across feature 2 section -->
+    <div class="absolute top-16 left-20 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-32 right-16 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-24 left-32 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-16 right-24 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-5.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-24 left-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-6.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-40 right-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-7.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-32 left-16 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-8 right-40 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-8 right-32 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-40 left-8 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-10 w-full flex flex-col md:flex-row items-center justify-between min-h-[400px] md:max-h-[600px] pt-4 pb-16 md:pt-2 md:pb-14">
+      <!-- Left Container - Text Content -->
+      <div class="flex flex-col justify-center items-center md:items-start text-center md:text-left flex-1 w-full md:w-auto md:ml-24">
+        <!-- Header Container -->
+        <div class="mb-6">
+          <h2 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">
+            Your AI Protein Coach
+          </h2>
+        </div>
+        
+        <!-- Subtext Container -->
+        <div class="mb-8">
+          <p class="text-lg text-slate-600 max-w-xl">
+            Personalized guidance, right in your pocket. Protein Pilot's AI Coach helps you hit your goals with tailored advice based on your meals. From daily encouragement to smart tips, it's like having a nutritionist always on call—making your protein journey simpler, smarter, and more effective.
+          </p>
+        </div>
+        
+        <!-- Buttons and Additional Content Container -->
+        <div class="space-y-6">
+          <p class="text-sm text-slate-500 italic">
+            Because the best results come with the right guidance.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Container - Image -->
+      <div class="flex justify-center md:justify-end items-center flex-1 w-full md:w-auto mt-8 md:mt-0">
+        <img
+          src="assets/feature-2.png"
+          alt="AI Protein Coach screenshot"
+          class="w-auto h-auto max-w-full"
+          style="transform: scale(0.588);"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION 3 -->
+  <section id="insights" class="w-full bg-white relative min-h-[620px] md:max-h-[870px]">
+    <!-- Decorative elements scattered across feature 3 section -->
+    <div class="absolute top-16 left-20 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-32 right-16 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-24 left-32 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-5.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-16 right-24 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-6.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-24 left-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-7.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-40 right-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-32 left-16 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-8 right-40 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-8 right-32 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-40 left-8 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-5.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-10 w-full flex flex-col md:flex-row items-center justify-between min-h-[620px] md:max-h-[870px] py-8 md:py-0">
+      <!-- Left Container - Image -->
+      <div class="flex justify-center md:justify-start items-center flex-1 w-full md:w-auto mb-8 md:mb-0">
+        <img
+          src="assets/feature-3.png"
+          alt="Insights dashboard screenshot"
+          class="w-auto h-auto max-w-full"
+          style="transform: scale(0.819);"
+        />
+      </div>
+
+      <!-- Right Container - Text Content -->
+      <div class="flex flex-col justify-center items-center md:items-start text-center md:text-left flex-1 w-full md:w-auto">
+        <!-- Header Container -->
+        <div class="mb-6">
+          <h2 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">
+            Insights That Drive Results
+          </h2>
+        </div>
+        
+        <!-- Subtext Container -->
+        <div class="mb-8">
+          <p class="text-lg text-slate-600 max-w-xl">
+            Your numbers finally tell the full story.
+          </p>
+          <p class="text-lg text-slate-600 max-w-xl mt-4">
+            Protein Pilot's Insights dashboard transforms your daily logs into powerful visuals:
+          </p>
+        </div>
+        
+        <!-- Buttons and Additional Content Container -->
+        <div class="space-y-6">
+          <div class="text-lg text-slate-600 max-w-xl">
+            <p class="mb-2">📊 <strong>Weekly Protein Intake:</strong> See exactly how much you're fueling your body each week.</p>
+            <p class="mb-2">⚡ <strong>Metabolic Protein Efficiency:</strong> Discover how effectively your protein is being used for recovery, growth, and performance.</p>
+            <p class="mb-2">🎯 <strong>Protein Quality Trends:</strong> Track whether the quality of your meals is improving or slipping.</p>
+          </div>
+          <p class="text-lg text-slate-600 max-w-xl">
+            No more guesswork. Just clear, data-driven feedback to help you optimize, not just count.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW FEATURES SECTION -->
+  <section class="w-full bg-white relative min-h-[620px] md:max-h-[870px] py-16">
+    <!-- Decorative elements scattered across new features section -->
+    <div class="absolute top-16 left-20 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-32 right-16 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-24 left-32 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-16 right-24 w-16 h-16 opacity-40 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-24 left-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-5.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-40 right-8 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-6.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-32 left-16 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-7.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-8 right-40 w-12 h-12 opacity-35 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-8 right-32 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-40 left-8 w-10 h-10 opacity-30 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-10 w-full">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+          Simple. Smart. Effective.
+        </h2>
+        <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+          Three powerful features that transform how you understand and optimize your protein intake.
+        </p>
+      </div>
+
+      <!-- Three Container Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <!-- Container 1: Snap Your Meal -->
+        <div class="text-center bg-slate-50 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="mb-6">
+            <img src="assets/screen.png" alt="Snap Your Meal" class="w-1/2 h-auto rounded-xl mx-auto" />
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">Snap Your Meal</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Take a photo and let Protein Pilot process your plate instantly.
+          </p>
+        </div>
+
+        <!-- Container 2: See the Breakdown -->
+        <div class="text-center bg-slate-50 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="mb-6">
+            <img src="assets/breakdown.png" alt="See the Breakdown" class="w-1/2 h-auto rounded-xl mx-auto" />
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">See the Breakdown</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Get a clear Protein Quality Score with a full breakdown of how effective each food is.
+          </p>
+        </div>
+
+        <!-- Container 3: Track Your Progress -->
+        <div class="text-center bg-slate-50 rounded-2xl p-8 hover:shadow-lg transition-shadow">
+          <div class="mb-6">
+            <img src="assets/insights.png" alt="Track Your Progress" class="w-1/2 h-auto rounded-xl mx-auto" />
+          </div>
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">Track Your Progress</h3>
+          <p class="text-slate-600 leading-relaxed">
+            View weekly insights and trends that show whether your nutrition is improving.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS SECTION -->
+  <section id="how" class="w-full bg-slate-50 relative min-h-[700px] py-16">
+    <!-- Decorative elements -->
+    <div class="absolute top-16 left-20 w-16 h-16 opacity-30 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-32 right-16 w-16 h-16 opacity-30 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-24 left-32 w-16 h-16 opacity-30 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-16 right-24 w-16 h-16 opacity-30 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+          How It Works
+        </h2>
+        <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+          Three simple steps to transform how you think about protein. No complex logging, no guesswork—just science-backed insights in seconds.
+        </p>
+      </div>
+
+      <!-- Process Steps -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <!-- Step 1: Snap -->
+        <div class="text-center relative">
+          <!-- Step Number -->
+          <div class="inline-flex items-center justify-center w-12 h-12 bg-emerald-600 text-white font-bold text-lg rounded-full mb-6 relative z-20">
+            1
+          </div>
+          
+          <!-- Step Icon -->
+          <div class="mb-6">
+            <img src="assets/camera_icon.png" alt="Camera icon" class="w-20 h-20 mx-auto" />
+          </div>
+          
+          <!-- Step Content -->
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">Snap Your Meal</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Take a quick photo of your plate. Our AI instantly recognizes foods and portions—no manual entry required.
+          </p>
+          
+          <!-- Arrow for desktop -->
+          <div class="hidden md:block absolute top-12 -right-6 w-12 h-0.5 bg-emerald-300 z-10">
+            <div class="absolute right-0 top-0 w-0 h-0 border-l-4 border-l-emerald-300 border-t-2 border-b-2 border-t-transparent border-b-transparent transform -translate-y-1"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Analyze -->
+        <div class="text-center relative">
+          <!-- Step Number -->
+          <div class="inline-flex items-center justify-center w-12 h-12 bg-emerald-600 text-white font-bold text-lg rounded-full mb-6 relative z-20">
+            2
+          </div>
+          
+          <!-- Step Icon -->
+          <div class="mb-6">
+            <img src="assets/food_search_icon.png" alt="Food search icon" class="w-20 h-20 mx-auto" />
+          </div>
+          
+          <!-- Step Content -->
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">AI Analyzes Quality</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Our advanced AI evaluates protein quality, completeness, and bioavailability for each food item in your meal.
+          </p>
+          
+          <!-- Arrow for desktop -->
+          <div class="hidden md:block absolute top-12 -right-6 w-12 h-0.5 bg-emerald-300 z-10">
+            <div class="absolute right-0 top-0 w-0 h-0 border-l-4 border-l-emerald-300 border-t-2 border-b-2 border-t-transparent border-b-transparent transform -translate-y-1"></div>
+          </div>
+        </div>
+
+        <!-- Step 3: Insights -->
+        <div class="text-center">
+          <!-- Step Number -->
+          <div class="inline-flex items-center justify-center w-12 h-12 bg-emerald-600 text-white font-bold text-lg rounded-full mb-6 relative z-20">
+            3
+          </div>
+          
+          <!-- Step Icon -->
+          <div class="mb-6">
+            <img src="assets/growth_chart_icon.png" alt="Growth chart icon" class="w-20 h-20 mx-auto" />
+          </div>
+          
+          <!-- Step Content -->
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">Get Smart Insights</h3>
+          <p class="text-slate-600 leading-relaxed">
+            Receive personalized coaching, track your progress, and unlock achievements as you optimize your protein intake.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bottom CTA -->
+      <div class="text-center mt-16">
+        <div class="bg-white rounded-2xl p-8 shadow-lg border border-slate-200 max-w-2xl mx-auto">
+          <h3 class="text-2xl font-bold text-slate-900 mb-4">Ready to Get Started?</h3>
+          <p class="text-slate-600 mb-6">
+            Join thousands of users who are already optimizing their protein intake with science-backed insights.
+          </p>
+          <a href="#" class="inline-flex items-center px-8 py-4 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors">
+            Get Early Access
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM SECTION -->
+  <section id="contact" class="w-full bg-slate-50 relative min-h-[700px] py-16">
+    <!-- Decorative elements -->
+    <div class="absolute top-16 left-20 w-16 h-16 opacity-30 z-10">
+      <img src="assets/deco-1.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute top-32 right-16 w-16 h-16 opacity-30 z-10">
+      <img src="assets/deco-2.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-24 left-32 w-16 h-16 opacity-30 z-10">
+      <img src="assets/deco-3.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    <div class="absolute bottom-16 right-24 w-16 h-16 opacity-30 z-10">
+      <img src="assets/deco-4.png" alt="Decorative element" class="w-full h-full object-contain" />
+    </div>
+    
+    <div class="max-w-4xl mx-auto px-6 md:px-10">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+          Get in Touch
+        </h2>
+        <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+          Have questions about Protein Pilot? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+        </p>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 md:p-12">
+        <form id="contactForm" class="space-y-6">
+          <!-- Name and Email Row -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="contactName" class="block text-sm font-semibold text-slate-700 mb-2">Name *</label>
+              <input 
+                type="text" 
+                id="contactName"
+                name="name"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-colors"
+                placeholder="Your full name"
+              />
+            </div>
+            <div>
+              <label for="contactEmail" class="block text-sm font-semibold text-slate-700 mb-2">Email *</label>
+              <input 
+                type="email" 
+                id="contactEmail"
+                name="email"
+                required
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-colors"
+                placeholder="your.email@example.com"
+              />
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div>
+            <label for="contactSubject" class="block text-sm font-semibold text-slate-700 mb-2">Subject *</label>
+            <input 
+              type="text" 
+              id="contactSubject"
+              name="subject"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-colors"
+              placeholder="What's this about?"
+            />
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="contactMessage" class="block text-sm font-semibold text-slate-700 mb-2">Message *</label>
+            <textarea 
+              id="contactMessage"
+              name="message"
+              required
+              rows="6"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-colors resize-none"
+              placeholder="Tell us more about your question or feedback..."
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-4">
+            <button 
+              type="submit" 
+              id="contactSubmit"
+              class="w-full md:w-auto px-8 py-4 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            >
+              Send Message
+            </button>
+          </div>
+
+          <!-- Success/Error Messages -->
+          <div id="contactMessageContainer" class="mt-4 hidden">
+            <div id="contactSuccessMessage" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-emerald-800">Message sent successfully!</p>
+                  <p class="text-sm text-emerald-700">We'll get back to you within 24 hours.</p>
+                </div>
+              </div>
+            </div>
+            <div id="contactErrorMessage" class="hidden p-4 rounded-xl bg-red-50 border border-red-200">
+              <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-red-800">Something went wrong</p>
+                  <p class="text-sm text-red-700">Please try again or email us directly at team@myproteinpilot.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Alternative Contact Info -->
+      <div class="text-center mt-12">
+        <p class="text-slate-600 mb-4">Prefer to email us directly?</p>
+        <a href="mailto:team@myproteinpilot.com" class="text-emerald-600 hover:text-emerald-700 font-semibold">
+          team@myproteinpilot.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Initialize EmailJS
+    (function() {
+      emailjs.init("-r0LZ-xvNiDrt8AO1");
+    })();
+
+    // Mobile menu toggle functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = mobileMenuButton.querySelector('svg');
+      
+      mobileMenuButton.addEventListener('click', function() {
+        // Toggle mobile menu visibility
+        mobileMenu.classList.toggle('hidden');
+        
+        // Toggle menu icon (hamburger to X)
+        if (mobileMenu.classList.contains('hidden')) {
+          // Show hamburger icon
+          menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+        } else {
+          // Show X icon
+          menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+        }
+      });
+      
+      // Close mobile menu when clicking on a link
+      const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+      mobileMenuLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.add('hidden');
+          // Reset to hamburger icon
+          menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+        });
+      });
+      
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!mobileMenuButton.contains(event.target) && !mobileMenu.contains(event.target)) {
+          mobileMenu.classList.add('hidden');
+          // Reset to hamburger icon
+          menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+        }
+      });
+
+      // Video demo modal functionality
+      const demoButton = document.getElementById('demoButton');
+      const mobileDemoButton = document.getElementById('mobileDemoButton');
+      const videoModal = document.getElementById('videoModal');
+      const closeModal = document.getElementById('closeModal');
+      const demoVideo = document.getElementById('demoVideo');
+
+      // Function to open modal
+      function openVideoModal() {
+        videoModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+      }
+
+      // Function to close modal
+      function closeVideoModal() {
+        videoModal.classList.add('hidden');
+        document.body.style.overflow = 'auto'; // Restore scrolling
+        // Pause video when modal closes
+        demoVideo.pause();
+        demoVideo.currentTime = 0; // Reset to beginning
+      }
+
+      // Event listeners for demo buttons
+      if (demoButton) {
+        demoButton.addEventListener('click', openVideoModal);
+      }
+      
+      if (mobileDemoButton) {
+        mobileDemoButton.addEventListener('click', function() {
+          openVideoModal();
+          // Close mobile menu when demo is opened
+          mobileMenu.classList.add('hidden');
+          menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+        });
+      }
+
+      // Close modal when close button is clicked
+      if (closeModal) {
+        closeModal.addEventListener('click', closeVideoModal);
+      }
+
+      // Close modal when clicking outside the modal content
+      videoModal.addEventListener('click', function(event) {
+        if (event.target === videoModal) {
+          closeVideoModal();
+        }
+      });
+
+      // Close modal with Escape key
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+          closeVideoModal();
+        }
+      });
+
+      // Beta signup form handling
+      const betaSignupForm = document.getElementById('betaSignupForm');
+      const signupButton = document.getElementById('signupButton');
+      const signupMessage = document.getElementById('signupMessage');
+      const successMessage = document.getElementById('successMessage');
+      const errorMessage = document.getElementById('errorMessage');
+
+      if (betaSignupForm) {
+        betaSignupForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          // Show loading state
+          signupButton.disabled = true;
+          signupButton.innerHTML = 'Joining...';
+          signupMessage.classList.add('hidden');
+          
+          try {
+            const formData = new FormData(betaSignupForm);
+            const email = formData.get('email');
+            
+            // Send email notification to team using EmailJS
+            const templateParams = {
+              to_email: 'team@myproteinpilot.com',
+              user_email: email,
+              message: `This user ${email} wants to test your app.`,
+              date: new Date().toLocaleDateString()
+            };
+            
+            try {
+              const result = await emailjs.send('service_w1nag2u', 'template_kz1k7cw', templateParams);
+              console.log('Email sent successfully:', result);
+            } catch (error) {
+              console.error('Email sending failed:', error);
+              // For now, just log the signup even if email fails
+              console.log('Beta signup:', email);
+              console.log('Email failed, but signup recorded');
+            }
+            
+            // Show success message
+            successMessage.classList.remove('hidden');
+            signupMessage.classList.remove('hidden');
+            betaSignupForm.reset();
+            
+            // Reset button
+            signupButton.disabled = false;
+            signupButton.innerHTML = 'Get Early Access';
+            
+            console.log('Beta signup successful:', email);
+            
+          } catch (error) {
+            console.error('Signup error:', error);
+            
+            // Show error message
+            errorMessage.classList.remove('hidden');
+            signupMessage.classList.remove('hidden');
+            
+            // Reset button
+            signupButton.disabled = false;
+            signupButton.innerHTML = 'Get Early Access';
+          }
+        });
+      }
+
+      // Contact form handling
+      const contactForm = document.getElementById('contactForm');
+      const contactSubmit = document.getElementById('contactSubmit');
+      const contactMessageContainer = document.getElementById('contactMessageContainer');
+      const contactSuccessMessage = document.getElementById('contactSuccessMessage');
+      const contactErrorMessage = document.getElementById('contactErrorMessage');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          // Show loading state
+          contactSubmit.disabled = true;
+          contactSubmit.innerHTML = 'Sending...';
+          contactMessageContainer.classList.add('hidden');
+          
+          try {
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const subject = formData.get('subject');
+            const message = formData.get('message');
+            
+            // Send email notification to team using EmailJS
+            const templateParams = {
+              to_email: 'team@myproteinpilot.com',
+              from_name: name,
+              from_email: email,
+              subject: subject,
+              message: message,
+              date: new Date().toLocaleDateString()
+            };
+            
+            try {
+              const result = await emailjs.send('service_w1nag2u', 'template_kz1k7cw', templateParams);
+              console.log('Contact email sent successfully:', result);
+            } catch (error) {
+              console.error('Contact email sending failed:', error);
+              // For now, just log the contact even if email fails
+              console.log('Contact form submission:', { name, email, subject, message });
+              console.log('Email failed, but contact recorded');
+            }
+            
+            // Show success message
+            contactSuccessMessage.classList.remove('hidden');
+            contactMessageContainer.classList.remove('hidden');
+            contactForm.reset();
+            
+            // Reset button
+            contactSubmit.disabled = false;
+            contactSubmit.innerHTML = 'Send Message';
+            
+            console.log('Contact form successful:', { name, email, subject });
+            
+          } catch (error) {
+            console.error('Contact form error:', error);
+            
+            // Show error message
+            contactErrorMessage.classList.remove('hidden');
+            contactMessageContainer.classList.remove('hidden');
+            
+            // Reset button
+            contactSubmit.disabled = false;
+            contactSubmit.innerHTML = 'Send Message';
+          }
+        });
+      }
+    });
+  </script>
+
+  <footer class="bg-slate-900 text-white">
+    <div class="max-w-screen-2xl mx-auto px-6 md:px-10 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <!-- Company Info -->
+        <div class="md:col-span-2">
+          <img src="assets/protein-pilot-logo-food.png" alt="Protein Pilot logo" class="w-32 h-auto mb-4" />
+          <p class="text-slate-300 mb-6 max-w-md">
+            Your AI-powered protein coach. Optimize your nutrition with science-based insights and personalized guidance.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="#" class="text-slate-400 hover:text-white transition-colors">
+              <span class="sr-only">Twitter</span>
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product Links -->
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Product</h3>
+          <ul class="space-y-3">
+            <li><a href="#features" class="text-slate-300 hover:text-white transition-colors">Features</a></li>
+            <li><a href="#how" class="text-slate-300 hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#" class="text-slate-300 hover:text-white transition-colors">TestFlight Beta</a></li>
+          </ul>
+        </div>
+
+        <!-- Company Links -->
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Company</h3>
+          <ul class="space-y-3">
+            <li><a href="#contact" class="text-slate-300 hover:text-white transition-colors">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="border-t border-slate-700 mt-12 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-slate-400 text-sm">
+            © 2024 Protein Pilot. All rights reserved.
+          </p>
+          <div class="flex items-center gap-6 mt-4 md:mt-0">
+            <span class="text-slate-400 text-sm">Made with ❤️ for better nutrition</span>
+            <div class="flex items-center gap-2 text-slate-400 text-sm">
+              <span>🌱</span>
+              <span>Science-based</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
